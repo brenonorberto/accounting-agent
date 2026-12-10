@@ -12,7 +12,7 @@ license = { file = "LICENSE" }
 dependencies = ["pydantic>=2.7,<3", "pydantic-settings>=2.3,<3"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11"]
+dev = []
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/accounting_agent"]
@@ -35,3 +35,10 @@ select = ["E", "F", "I", "B", "UP", "S", "SIM"]
 strict = true
 packages = ["accounting_agent"]
 plugins = ["pydantic.mypy"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]

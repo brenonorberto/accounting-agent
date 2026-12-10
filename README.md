@@ -7,17 +7,15 @@ Agente de IA para tarefas contábeis, desenvolvido como projeto de curso.
 Requer Python 3.11 ou superior.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate      # Windows (PowerShell): .venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
+uv sync
 cp .env.example .env
-pytest
+uv run pytest
 ```
 
 ## Qualidade
 
 ```bash
-ruff check . && ruff format --check . && mypy && pytest
+uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest
 ```
 
 ## Estrutura
